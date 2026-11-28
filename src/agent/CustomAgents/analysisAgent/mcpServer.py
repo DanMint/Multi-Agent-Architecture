@@ -19,7 +19,6 @@ def is_valid_number(value: Any) -> bool:
     except OverflowError:
         return False
 
-
 def validate_dataset(data: list[float]) -> None:
     if not data:
         raise ValueError("Dataset cannot be empty.")
@@ -29,7 +28,6 @@ def validate_dataset(data: list[float]) -> None:
 
     if not all(is_valid_number(value) for value in data):
         raise ValueError("Dataset contains invalid numerical values.")
-
 
 def compute_statistics(data: list[float]) -> dict:
     validate_dataset(data)
@@ -51,11 +49,7 @@ def compute_statistics(data: list[float]) -> dict:
 
     return result
 
-
-# =====================================================
 # Calculator Tool
-# =====================================================
-
 @mcp.tool
 def calculate(
     operation: Literal[
@@ -128,11 +122,7 @@ def calculate(
         "result": result
     }
 
-
-# =====================================================
 # Statistical Analysis Tool
-# =====================================================
-
 @mcp.tool
 def statistical_analysis(data: list[float]) -> dict:
     """
@@ -160,15 +150,9 @@ def statistical_analysis(data: list[float]) -> dict:
         return {"error": str(error)}
 
 
-# =====================================================
 # Dataset Comparison Tool
-# =====================================================
-
 @mcp.tool
-def compare_datasets(
-    dataset_a: list[float],
-    dataset_b: list[float]
-) -> dict:
+def compare_datasets(dataset_a: list[float], dataset_b: list[float]) -> dict:
     """
     Compares two numerical datasets using descriptive
     statistics.
@@ -232,10 +216,7 @@ def compare_datasets(
     }
 
 
-# =====================================================
 # Data Validation Tool
-# =====================================================
-
 @mcp.tool
 def validate_data(records: list[dict[str, Any]], required_fields: list[str], numeric_fields: list[str]) -> dict:
     """
@@ -251,7 +232,6 @@ def validate_data(records: list[dict[str, Any]], required_fields: list[str], num
     This tool validates structure and numerical types.
     It does not establish factual correctness.
     """
-
     print("-----------USING DATA VALIDATION TOOL-----------")
 
     if not records:
@@ -322,18 +302,13 @@ def validate_data(records: list[dict[str, Any]], required_fields: list[str], num
         "errors_truncated": invalid_records > len(errors)
     }
 
-
-# =====================================================
 # MCP Server
-# =====================================================
-
 def main():
     mcp.run(
         transport="http",
         host="127.0.0.1",
         port=8002
     )
-
 
 if __name__ == "__main__":
     main()
