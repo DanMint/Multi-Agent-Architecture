@@ -8,3 +8,4 @@ docker-commands.txt
 src/agent/Custom-Agents/webSearchAgent/__pycache__
 src/agent/CustomAgents/webSearchAgent/__pycache__
 src/agent/CustomAgents/analysisAgent/__pycache__
+src/agent/CustomAgents/reportAgent/__pycache__
